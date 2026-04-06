@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Temperatura com Firebase</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="./style.css">
+    
+    <!-- Bibliotecas Externas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌡️ Simulador de Temperatura</h1>
+            <p class="subtitle">Monitoramento em tempo real com Firebase</p>
+        </header>
+        
+        <!-- Cards de Estatísticas -->
+        <div class="stats-container">
+            <div class="stat-card current-temp">
+                <h3>Temperatura Atual</h3>
+                <div class="value" id="currentTemp">--<span class="unit">°C</span></div>
+                <div class="update-time" id="currentTime">--:--:--</div>
+            </div>
+            <div class="stat-card">
+                <h3>Temperatura Média</h3>
+                <div class="value" id="avgTemp">--<span class="unit">°C</span></div>
+                <div class="sub-info">Últimas 20 leituras</div>
+            </div>
+            <div class="stat-card">
+                <h3>Temperatura Máxima</h3>
+                <div class="value" id="maxTemp">--<span class="unit">°C</span></div>
+                <div class="sub-info">Registro histórico</div>
+            </div>
+            <div class="stat-card">
+                <h3>Temperatura Mínima</h3>
+                <div class="value" id="minTemp">--<span class="unit">°C</span></div>
+                <div class="sub-info">Registro histórico</div>
+            </div>
+        </div>
+
+        <!-- Gráfico -->
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3>📈 Histórico de Temperatura</h3>
+                <div class="chart-info">Últimas 20 atualizações</div>
+            </div>
+            <canvas id="tempChart"></canvas>
+        </div>
+
+        <!-- Botões de Controle -->
+        <div class="controls">
+            <button class="btn-start" id="btnStart">
+                <span class="icon">▶</span> Iniciar Simulação
+            </button>
+            <button class="btn-stop" id="btnStop">
+                <span class="icon">⏸</span> Parar Simulação
+            </button>
+            <button class="btn-reset" id="btnReset">
+                <span class="icon">🔄</span> Resetar Dados
+            </button>
+        </div>
+
+        <!-- Status da Simulação -->
+        <div class="status-card" id="statusCard">
+            <div class="status-indicator" id="statusIndicator"></div>
+            <div class="status-text" id="statusText">⚪ Simulação Parada</div>
+            <div class="status-detail" id="statusDetail">Clique em "Iniciar" para começar</div>
+        </div>
+
+        <!-- Informações do Firebase -->
+        <div class="firebase-info" id="firebaseInfo">
+            <div class="info-icon">🔥</div>
+            <div class="info-text">Verificando conexão com Firebase...</div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="./firebase.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
